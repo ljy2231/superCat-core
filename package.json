@@ -1,0 +1,23 @@
+{
+  "name": "supercat",
+  "license": "MIT",
+  "repository": "github:ljy2231/superCat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Headless QQNT kernel extracted from the official Linux QQ package",
+  "bin": {
+    "qq-kernel": "bin/qq-kernel"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "bin/qq-kernel",
+    "build": "scripts/build-kernel.sh",
+    "test": "node --test tests/*.test.cjs",
+    "test:smoke": "tests/smoke.sh"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NODE_BIN="${NODE_BIN:-$(command -v node || true)}"
+[[ -n "$NODE_BIN" ]] || { echo "找不到 node；请安装 Node.js 24.x" >&2; exit 1; }
+
+GNUTLS="$(ldconfig -p 2>/dev/null | awk '/libgnutls\.so\.30 /{print $NF; exit}' || true)"
+if [[ -z "$GNUTLS" ]]; then
+  for candidate in /lib/x86_64-linux-gnu/libgnutls.so.30 /usr/lib/x86_64-linux-gnu/libgnutls.so.30; do
+    if [[ -f "$candidate" ]]; then GNUTLS="$candidate"; break; fi
+  done
+fi
+[[ -n "$GNUTLS" ]] || { echo "找不到 libgnutls.so.30；请安装 libgnutls30" >&2; exit 1; }
+
+SHIM="$ROOT/shim/libqqcompat.so"
+if [[ ! -f "$SHIM" ]]; then
+  "$ROOT/scripts/build-shims.sh"
+fi
+
+PRELOAD="$GNUTLS:$SHIM"
+if [[ -n "${LD_PRELOAD:-}" ]]; then
+  PRELOAD="$PRELOAD:$LD_PRELOAD"
+fi
+export LD_PRELOAD="$PRELOAD"
+
+exec "$NODE_BIN" "$ROOT/src/main.cjs" "$@"

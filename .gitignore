@@ -1,0 +1,26 @@
+# Local QQ installation, extracted runtime and build artifacts
+/upstream/
+/kernel/
+*.deb
+*.node
+*.so
+*.so.*
+*.part
+node_modules/
+core
+core.*
+
+# Private configuration, login records and message storage
+.env
+.env.*
+data/
+global/
+cache/
+.config/
+*.log
+*.db*
+*.sqlite*
+session.json
+qrcode.png
+*.key
+*.pem
