@@ -11,8 +11,8 @@
 需要 Linux x86_64、Node.js 24.x、系统 `libgnutls.so.30` 和原生模块要求的动态库。`qrencode` 可在交互终端显示二维码。构建需要 `curl`、`dpkg-deb`、Python 3 和 `g++`。安装 npm 依赖时不需要执行第三方安装脚本。
 
 ```bash
-git clone https://github.com/ljy2231/superCat.git
-cd superCat
+git clone https://github.com/ljy2231/superCat-core.git
+cd superCat-core
 npm ci --ignore-scripts
 npm run build  # 下载并校验 Linux QQ 安装包，提取本地运行时并编译兼容库
 

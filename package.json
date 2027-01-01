@@ -1,7 +1,7 @@
 {
   "name": "supercat",
   "license": "MIT",
-  "repository": "github:ljy2231/superCat",
+  "repository": "github:ljy2231/superCat-core",
   "version": "0.1.0",
   "private": true,
   "description": "Headless QQNT kernel extracted from the official Linux QQ package",
